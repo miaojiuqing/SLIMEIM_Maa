@@ -110,10 +110,10 @@
         ]
     },
     "未完战-是否处于自动战斗状态检测-第一次": {
-        "recognition": {
-            "type": "ColorMatch",
-            "param": {}
-        }
+        // "recognition": {
+        //     "type": "ColorMatch",
+        //     "param": {}
+        // }
     },
     "未完战-战斗已经结束": {
         "recognition": {
