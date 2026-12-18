@@ -82,6 +82,22 @@
         },
         "action": "Click"
     },
+    "通用-演算中断-已回到编队界面": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    49,
+                    590,
+                    119,
+                    100
+                ],
+                "template": [
+                    "通用/战斗/编队/已处于编队界面.png"
+                ]
+            }
+        }
+    },
     "通用-演算中断-上次演算结算": {
         "recognition": {
             "type": "TemplateMatch",
