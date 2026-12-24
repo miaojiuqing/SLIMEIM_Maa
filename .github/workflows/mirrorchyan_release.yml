@@ -9,10 +9,15 @@ on:
 
 jobs:
   mirrorchyan:
-    runs-on: macos-latest
+    # 只是下载 release 资产再上传 MirrorChyan，不需要 macOS；
+    # 跑在 macos-latest 时会挤进 macOS 托管机队列，容量紧张时整批被取消
+    runs-on: ubuntu-latest
     if: ${{ github.repository_owner == 'miaojiuqing' }}
     strategy:
       fail-fast: false
+      # 6 个矩阵任务一次性全提交，容易被 runner 分配问题整批拖挂
+      # 限制并发为 2，分三批排队上传，降低失败面
+      max-parallel: 2
       matrix:
         # android 不走这里：APK 由 install.yml 的 android_mirrorchyan 任务上传到独立的安卓 rid
         os: [win, macos, linux]
