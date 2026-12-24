@@ -11,7 +11,8 @@ on:
 
 jobs:
   mirrorchyan:
-    runs-on: macos-latest
+    # 只是调 MirrorChyan 的更新说明接口，不需要 macOS；同 mirrorchyan_release.yml 一起避开 macOS runner 队列
+    runs-on: ubuntu-latest
     if: ${{ github.repository_owner == 'miaojiuqing' }}
 
     steps:
