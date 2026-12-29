@@ -186,7 +186,7 @@
     winget install Microsoft.VCRedist.2017.x64 Microsoft.DotNet.DesktopRuntime.8
 
 在终端内粘贴以上命令回车以进行安装。
-3. 解压后双击`MFAAvalonia.exe`即可运行
+3. 解压后双击`Maa_Xxy.exe`即可运行
 
 可以通过创建快捷方式之后，右键该快捷方式,点击属性自行更改图标
 
@@ -195,7 +195,7 @@
 - 对于绝大部分用户，请下载 `MaaSLIMEIM-win-x86_64-<版本号>.zip`
 - 若确定自己的电脑是 ARM 架构，请下载 `MaaSLIMEIM-win-aarch64-<版本号>.zip`
 - 请注意！Windows 电脑几乎全都是 x86_64 架构，除非你非常确定自己的电脑是 ARM，否则请下载 x86_64 版本
-- 解压后运行 `MFAAvalonia.exe`（图形化界面，推荐使用，老版本 UI 为 `MFAWPF.exe`）或 `MaaPiCli.exe`（命令行）即可
+- 解压后运行 `Maa_Xxy.exe`（图形化界面，推荐使用，老版本 UI 为 `MFAWPF.exe`）或 `MaaPiCli.exe`（命令行）即可
 
 ### macOS
 

@@ -83,11 +83,28 @@ jobs:
 
   install:
     needs: meta
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
     strategy:
       matrix:
-        os: [win, macos, linux]
-        arch: [aarch64, x86_64]
+        include:
+          - os: win
+            arch: x86_64
+            runner: windows-latest
+          - os: win
+            arch: aarch64
+            runner: windows-11-arm
+          - os: macos
+            arch: aarch64
+            runner: ubuntu-latest
+          - os: macos
+            arch: x86_64
+            runner: ubuntu-latest
+          - os: linux
+            arch: aarch64
+            runner: ubuntu-latest
+          - os: linux
+            arch: x86_64
+            runner: ubuntu-latest
       fail-fast: false
 
     steps:
@@ -137,7 +154,7 @@ jobs:
           if [ -d "MFA" ]; then
             echo "Copying MFA files to install directory..."
             mkdir -p install
-            rsync -av --ignore-existing MFA/ install/
+            cp -a MFA/. install/
             echo "MFA files copied successfully."
           else
             echo "MFA directory not found, skipping copy."
@@ -151,6 +168,23 @@ jobs:
           python -m pip install -r ./requirements.txt
           python ./install.py ${{ needs.meta.outputs.tag }} ${{ matrix.os }} ${{ matrix.arch }}
           cd ..
+
+      # 在 Windows runner 上改名并写入 exe 资源图标；
+      # rcedit 的 x64 版本可在 windows-11-arm 上通过系统模拟运行。
+      - name: Rename executable and set icon (Windows)
+        if: matrix.os == 'win'
+        shell: bash
+        run: |
+          mv install/MFAAvalonia.exe install/Maa_Xxy.exe
+
+          rcedit_version=2.0.0
+          curl -fsSL "https://github.com/electron/rcedit/releases/download/v${rcedit_version}/rcedit-x64.exe" -o rcedit.exe
+          echo "3e7801db1a5edbec91b49a24a094aad776cb4515488ea5a4ca2289c400eade2a  rcedit.exe" | sha256sum --check --strict
+
+          ./rcedit.exe "install/Maa_Xxy.exe" --set-icon "assets/resource/image/logo.ico"
+
+          test -f install/Maa_Xxy.exe
+          test ! -e install/MFAAvalonia.exe
 
       - uses: actions/upload-artifact@v4
         with:
